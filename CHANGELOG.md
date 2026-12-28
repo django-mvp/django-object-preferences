@@ -22,6 +22,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+<!-- scriv-insert-here -->
+
+## [v0.3.3] - 2026-12-28
+
+### Changed
+
+- CI no longer runs on draft pull requests, and a change that only touches documentation skips the test suite. The required checks keep their names and report as passed. A failing test run on `main` opens a "Tests failing on main" issue, and changes are recorded as files in `changelog.d/`.
+
+- mvp-shared 0.8.0 is used for development tooling.
+
 ## [v0.3.2] - 2026-12-14
 
 ### Changed
