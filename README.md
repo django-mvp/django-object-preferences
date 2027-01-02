@@ -19,8 +19,12 @@ far more often than they are changed. This package keeps them in a single JSON
 field on the record itself. Any installed app can declare its own group of
 preferences without adding a model, a table or a migration.
 
-> **Status:** early development. Nothing is published yet, and the first
-> release will be 0.1.0.
+> **Status:** alpha. The API may still change between releases.
+
+The [developer guide](https://github.com/django-mvp/django-object-preferences/blob/main/docs/developer/index.md)
+builds a first preferences page, covers using it with django-mvp, and the
+[reference](https://github.com/django-mvp/django-object-preferences/blob/main/docs/reference/index.md)
+lists every class, method and attribute.
 
 ## Scope & philosophy
 
@@ -87,8 +91,9 @@ class Project(models.Model):
     preferences = PreferencesField()
 ```
 
-The field takes no arguments. It is one JSON column, and a model needs only
-one. Its migration reads `PreferencesField()`, and it is the only migration
+The field needs no arguments. It is one JSON column, and a model needs only
+one. It takes the arguments of a `JSONField`, such as `encoder`, and any you give
+replace its defaults. Its migration reads `PreferencesField()`, and it is the only migration
 this package ever asks of your project: declaring preferences later adds no
 table and no migration.
 
